@@ -4,93 +4,89 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Invitación 70 años de Héctor</title>
-<meta name="claude:search" content="Invitación a una fiesta de cumpleaños de 70 años. Muestra la fecha, la hora y el lugar, y dos botones para confirmar la asistencia o avisar que no se puede ir; la respuesta se guarda ahí mismo. Página oscura con brillo dorado, tipo tarjeta de invitación o RSVP.">
+<meta name="claude:search" content="Invitación a una fiesta de cumpleaños de 70 años. Muestra la fecha, la hora y el lugar, y dos botones para confirmar la asistencia o avisar que no se puede ir; la respuesta se guarda ahí mismo. Página clara con globos negros y dorados, tipo tarjeta de invitación o RSVP.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sacramento&family=Playfair+Display:wght@800&family=Montserrat:wght@500;700&family=Quicksand:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  /* Un solo mundo visual, el del video: negro con brillo dorado. Una columna angosta, como una tarjeta que se lee de arriba abajo. */
+  /* El mismo mundo del video: tarjeta clara, globos negros y dorados, tinta oscura. Una columna angosta que se lee de arriba abajo. */
   :root {
-    color-scheme: dark;
-    --fondo: #070503;
-    --panel: #15110a;
-    --linea: #3a2e19;
-    --texto: #f6f0e3;
-    --tenue: #b3a58b;
-    --oro: #f2c14e;
-    --oro-claro: #f6d98a;
-    --cursiva: "Great Vibes", "Snell Roundhand", cursive;
+    color-scheme: light;
+    --fondo: #f3eee1;
+    --panel: #fbf8f0;
+    --linea: #dcd2b8;
+    --texto: #1d1a17;
+    --tenue: #6b6252;
+    --oro: #a87a2a;
+    --cursiva: "Sacramento", "Snell Roundhand", cursive;
+    --titulo: "Playfair Display", Georgia, serif;
     --recta: "Montserrat", "Helvetica Neue", Arial, sans-serif;
     --redonda: "Quicksand", "Trebuchet MS", sans-serif;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
-  body { background: var(--fondo); color: var(--texto); font-family: var(--recta); font-size: 16px; line-height: 1.5; }
+  body { background: var(--fondo); color: var(--texto); font-family: var(--recta); font-weight: 500; font-size: 16px; line-height: 1.5; }
   canvas#brillo { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-  .resplandor { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 120% 460px at 25% 0%, rgba(220,165,32,0.42), transparent 75%); }
-  main { position: relative; max-width: 480px; margin: 0 auto; padding: 44px 20px 56px; display: grid; gap: 30px; justify-items: center; text-align: center; }
-  .mayus { text-transform: uppercase; letter-spacing: 0.26em; font-size: 13px; }
-  .tenue { color: var(--tenue); }
-  .saludo { font-family: var(--redonda); font-size: 22px; font-weight: 500; color: var(--oro-claro); }
+  main { position: relative; max-width: 480px; margin: 0 auto; padding: 28px 20px 56px; display: grid; gap: 26px; justify-items: center; text-align: center; }
+  .mayus { text-transform: uppercase; letter-spacing: 0.2em; font-size: 13px; }
+  .saludo { font-family: var(--redonda); font-size: 22px; font-weight: 600; color: var(--oro); }
   .saludo[hidden] { display: none; }
-  .familia { font-family: var(--cursiva); font-size: 58px; line-height: 1; color: var(--oro-claro); margin: 6px 0; }
-  .setenta { font-weight: 600; font-size: 150px; line-height: 0.95; color: transparent; background: linear-gradient(180deg, #fff3c4 0%, #f2c14e 45%, #b9801a 100%); -webkit-background-clip: text; background-clip: text; }
-  h1 { font-family: var(--cursiva); font-weight: 400; font-size: 64px; line-height: 1.05; margin: 8px 0 0; text-wrap: balance; }
+  .portada { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; }
+  .portada img { width: 44%; max-width: 200px; height: auto; mix-blend-mode: multiply; transform-origin: 50% 76%; animation: mecer 5s ease-in-out infinite alternate; }
+  @keyframes mecer { from { transform: rotate(-1.4deg) translateY(0); } to { transform: rotate(1.4deg) translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .portada img { animation: none; } }
+  .salud { display: grid; justify-items: center; line-height: 1; }
+  .salud .c { font-family: var(--cursiva); font-size: 46px; white-space: nowrap; }
+  .salud .n { font-family: var(--titulo); font-weight: 800; font-size: 112px; line-height: 0.95; }
+  .salud .n small { font-family: var(--cursiva); font-weight: 400; font-size: 40px; margin-right: 6px; }
+  .salud .a { font-family: var(--titulo); font-weight: 800; font-size: 46px; letter-spacing: 0.04em; }
+  h1 { font-family: var(--cursiva); font-weight: 400; font-size: 96px; line-height: 1.05; margin: 2px 0 0; }
   .bloque { display: grid; gap: 4px; justify-items: center; }
-  video { width: 100%; max-width: 320px; aspect-ratio: 9 / 16; border-radius: 14px; border: 1px solid var(--linea); background: #000; }
-  .fecha { display: flex; align-items: center; justify-content: center; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
-  .fecha > div { padding: 4px 18px; }
-  .fecha .centro { border-left: 2px solid var(--texto); border-right: 2px solid var(--texto); }
-  .fecha .centro b { display: block; font-size: 52px; line-height: 1; letter-spacing: 0; }
-  .lugar { font-size: 17px; }
-  a.mapa { color: var(--oro-claro); font-family: var(--redonda); font-size: 15px; }
-  .sobres { font-family: var(--cursiva); font-size: 30px; color: var(--oro-claro); }
+  .fecha { font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; font-size: 16px; }
+  .fecha i { font-style: normal; color: var(--oro); padding: 0 4px; }
+  .lugar { font-size: 15px; text-transform: uppercase; letter-spacing: 0.12em; }
+  .sobres { font-family: var(--cursiva); font-size: 40px; line-height: 1.1; color: var(--oro); }
   .confirmar { width: 100%; background: var(--panel); border: 1px solid var(--linea); border-radius: 16px; padding: 22px 18px; display: grid; gap: 14px; }
   .confirmar h2 { font-family: var(--redonda); font-weight: 600; font-size: 21px; margin: 0; }
   label { display: grid; gap: 6px; font-family: var(--redonda); font-size: 14px; color: var(--tenue); text-align: left; }
   label[hidden] { display: none; }
-  input { font: inherit; font-family: var(--redonda); color: var(--texto); background: #0c0906; border: 1px solid var(--linea); border-radius: 10px; padding: 12px 14px; width: 100%; }
-  .boton { display: block; font-family: var(--redonda); font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 999px; padding: 15px 18px; border: 1px solid var(--oro); }
-  .boton.si { background: var(--oro); color: #1c1404; }
-  .boton.no { color: var(--oro-claro); border-color: var(--linea); font-size: 16px; padding: 12px 18px; }
-  .boton[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+  input { font: inherit; font-family: var(--redonda); color: var(--texto); background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 12px 14px; width: 100%; }
+  .boton { display: block; font-family: var(--redonda); font-weight: 600; font-size: 18px; text-decoration: none; border-radius: 999px; padding: 15px 18px; border: 1px solid var(--texto); color: var(--texto); }
   button.boton { width: 100%; cursor: pointer; background: transparent; }
-  button.boton.si { background: var(--oro); }
+  button.boton.si { background: var(--texto); color: var(--fondo); }
+  .boton.no { border-color: var(--linea); font-size: 16px; padding: 12px 18px; }
   button.boton:disabled { opacity: 0.45; cursor: default; }
   .personas { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--redonda); }
   .personas[hidden] { display: none; }
   .contador { display: flex; align-items: center; gap: 14px; }
-  .contador button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linea); background: #0c0906; color: var(--texto); font-size: 24px; line-height: 1; cursor: pointer; }
+  .contador button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--linea); background: #fff; color: var(--texto); font-size: 24px; line-height: 1; cursor: pointer; }
   .contador b { font-size: 26px; min-width: 1.2em; font-variant-numeric: tabular-nums; }
-  .gracias { font-family: var(--cursiva); font-size: 56px; line-height: 1.1; color: var(--oro-claro); }
-  :focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 3px; }
+  .gracias { font-family: var(--cursiva); font-size: 64px; line-height: 1.1; color: var(--oro); }
+  :focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
   .nota { font-family: var(--redonda); font-size: 14px; color: var(--tenue); margin: 0; }
-  @media (max-width: 380px) { .setenta { font-size: 120px; } h1 { font-size: 54px; } .familia { font-size: 48px; } }
+  @media (max-width: 380px) { .salud .n { font-size: 92px; } .salud .c { font-size: 38px; } .salud .a { font-size: 38px; } h1 { font-size: 80px; } .mayus { font-size: 12px; } .fecha { font-size: 14px; } }
 </style>
 </head>
 <body>
 <canvas id="brillo" aria-hidden="true"></canvas>
-<div class="resplandor" aria-hidden="true"></div>
 <main>
-  <div class="bloque">
-    <div class="saludo" id="saludo" hidden></div>
-    <div class="mayus">La familia</div>
-    <div class="familia">Ruiz Herrera</div>
-    <div class="mayus">tiene el gusto de invitarte</div>
+  <div class="saludo" id="saludo" hidden></div>
+
+  <div class="portada">
+    <img src="globos.webp" alt="" width="560" height="1240">
+    <div class="salud">
+      <span class="c">Salud por</span>
+      <span class="n"><small>los</small>70</span>
+      <span class="a">AÑOS</span>
+    </div>
   </div>
 
   <div class="bloque">
-    <div class="mayus">a celebrar los</div>
-    <div class="setenta">70</div>
-    <div class="mayus">años de</div>
-    <h1>Héctor Ruiz</h1>
+    <div class="mayus">Ven a celebrar con nosotros<br>el cumpleaños de</div>
+    <h1>Héctor</h1>
   </div>
 
   <div class="bloque" style="gap:14px">
-    <div class="fecha">
-      <div>Sábado</div>
-      <div class="centro"><span>Feb</span><b>6</b></div>
-      <div>3:00 p.m.</div>
-    </div>
+    <div class="fecha">Sábado 6 de febrero <i>|</i> 3:00 p.m.</div>
     <div class="lugar">Salón Comunal Atahualpa 2<br>Calle 23B # 113 - 79</div>
     <div class="sobres">Lluvia de sobres</div>
   </div>
@@ -184,20 +180,20 @@ el("cambiar").addEventListener("click", () => { recordar(null); el("paso-gracias
 pintar();
 const previa = recordado(); if (previa && FORMULARIO.url) mostrarGracias(previa);
 
-// Brillo dorado cayendo, como en el video.
+// Confeti lento cayendo, como en el video.
 (() => {
   const lienzo = document.getElementById("brillo"), c = lienzo.getContext("2d");
   const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let ancho, alto; const puntos = [];
+  let ancho, alto; const piezas = [];
   const medir = () => { const d = Math.min(2, devicePixelRatio || 1); ancho = innerWidth; alto = innerHeight; lienzo.width = ancho * d; lienzo.height = alto * d; c.setTransform(d, 0, 0, d, 0, 0); };
   medir(); addEventListener("resize", medir);
-  for (let i = 0; i < 260; i++) puntos.push({ x: Math.random(), y: Math.pow(Math.random(), 1.6), v: 0.004 + Math.random() * 0.012, f: Math.random() * 6.28, p: 1 + Math.random() * 3, t: Math.random() > 0.92 ? 2.6 : Math.random() > 0.6 ? 1.6 : 1 });
+  for (let i = 0; i < 46; i++) { const t = Math.random(); piezas.push({ x: Math.random(), y: Math.random(), v: 0.012 + Math.random() * 0.02, f: Math.random() * 6.28, g: 0.6 + Math.random() * 1.6, w: 5 + Math.random() * 6, h: 2.5 + Math.random() * 3, color: t > 0.6 ? "#d9b25c" : t > 0.3 ? "#e9d49a" : "#2a2622" }); }
   const cuadro = (ms) => {
-    const s = ms / 1000; c.clearRect(0, 0, ancho, alto);
-    for (const p of puntos) {
-      const y = (p.y + s * p.v) % 1, b = 0.5 + 0.5 * Math.sin(s * p.p + p.f);
-      c.globalAlpha = b * (1 - y * 0.65); c.fillStyle = p.t > 2 ? "#fff3c4" : "#f2c14e";
-      c.beginPath(); c.arc(p.x * ancho, y * alto, p.t, 0, 6.28); c.fill();
+    const s = ms / 1000; c.clearRect(0, 0, ancho, alto); c.globalAlpha = 0.45;
+    for (const p of piezas) {
+      const y = ((p.y + s * p.v) % 1.1) - 0.05;
+      c.save(); c.translate((p.x + Math.sin(s * 0.6 + p.f) * 0.012) * ancho, y * alto); c.rotate(s * p.g + p.f);
+      c.fillStyle = p.color; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * (0.35 + 0.65 * Math.abs(Math.cos(s * p.g + p.f)))); c.restore();
     }
     if (!quieto) requestAnimationFrame(cuadro);
   };
